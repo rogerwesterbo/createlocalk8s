@@ -45,5 +45,5 @@ green='\033[0;32m'
 
 # Talos Kubernetes versions - dynamically populated based on installed talosctl version
 # See talos_populate_k8s_versions() in scripts/providers/talos-provider.sh
-# Support matrix: https://docs.siderolabs.com/talos/v1.13/getting-started/support-matrix
+# Support matrix: https://docs.siderolabs.com/talos/v1.15/getting-started/support-matrix
 talosk8sversions=()

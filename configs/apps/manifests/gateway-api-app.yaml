@@ -11,7 +11,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/kubernetes-sigs/gateway-api
-    targetRevision: v1.4.1
+    targetRevision: v1.7.1
     path: config/crd/standard
     directory:
       recurse: true

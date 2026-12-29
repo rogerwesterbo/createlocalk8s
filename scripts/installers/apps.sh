@@ -304,7 +304,7 @@ function install_kubeview_application() {
     }) & spinner
 
     echo -e "$yellow ✅ Done installing kubeview"
-    echo -e "$yellow\nTo access the kubeview dashboard, type: $red kubectl port-forward -n kubeview pods/<the pod name> 15004:8000"
+    echo -e "$yellow\nTo access the kubeview dashboard, type: $red kubectl port-forward -n kubeview svc/kubeview 15004:8000"
     echo -e "$yellow Open the dashboard in your browser: http://localhost:15004"
 }
 
@@ -699,6 +699,11 @@ function install_gateway_api_application() {
     echo -e "$yellow    - Gateway"
     echo -e "$yellow    - HTTPRoute"
     echo -e "$yellow    - GRPCRoute"
+    echo -e "$yellow    - TLSRoute"
+    echo -e "$yellow    - TCPRoute"
+    echo -e "$yellow    - UDPRoute"
+    echo -e "$yellow    - ListenerSet"
+    echo -e "$yellow    - BackendTLSPolicy"
     echo -e "$yellow    - ReferenceGrant"
     echo -e "$yellow"
     echo -e "$yellow 📖 Next steps:"

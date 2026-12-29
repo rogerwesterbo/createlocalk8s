@@ -15,7 +15,7 @@ All `kubectl port-forward` commands use unique local ports to avoid conflicts wh
 | Service       | Port Forward Command                                                               | Local Port | Service Port | Local URL                                                     |
 | ------------- | ---------------------------------------------------------------------------------- | ---------- | ------------ | ------------------------------------------------------------- |
 | Grafana       | `kubectl port-forward -n prometheus services/prometheus-grafana 3000:80`           | 3000       | 80           | http://localhost:3000                                         |
-| Kubeview      | `kubectl port-forward -n kubeview pods/<pod-name> 15004:8000`                      | 15004      | 8000         | http://localhost:15004                                        |
+| Kubeview      | `kubectl port-forward -n kubeview svc/kubeview 15004:8000`                         | 15004      | 8000         | http://localhost:15004                                        |
 | Kite          | `kubectl -n kite port-forward svc/kite 15001:8080`                                 | 15001      | 8080         | http://localhost:15001 or http://kite.localtest.me[:port]     |
 | Keycloak      | `kubectl port-forward -n keycloak svc/keycloak-http 15003:80`                      | 15003      | 80           | http://localhost:15003 or http://keycloak.localtest.me[:port] |
 | OpenBao (Dev) | `kubectl port-forward -n openbao svc/openbao 8201:8200`                            | 8201       | 8200         | http://localhost:8201 or http://openbao.localtest.me[:port]   |

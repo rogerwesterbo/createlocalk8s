@@ -106,10 +106,10 @@ function install_helm_local_path_provisioner(){
     fi
 
     # Install using OCI helm chart from GitHub Container Registry
-    # Alternative (raw manifest): kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.32/deploy/local-path-storage.yaml
+    # Alternative (raw manifest): kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.39/deploy/local-path-storage.yaml
     (helm upgrade --install local-path-provisioner \
         oci://ghcr.io/rancher/local-path-provisioner/charts/local-path-provisioner \
-        --version 0.0.32 \
+        --version 0.0.39 \
         --namespace local-path-storage \
         --create-namespace \
         --set storageClass.defaultClass=true || { 
@@ -905,6 +905,7 @@ EOF
 
 function install_multus_cni(){
     local multus_type="${1:-thin}"  # thin or thick
+    local multus_version="v4.3.2"
     
     echo -e "$yellow Installing Multus CNI ($multus_type plugin)"
     echo -e "$yellow"
@@ -948,15 +949,17 @@ function install_multus_cni(){
     # Set manifest URL based on type
     local multus_manifest_url=""
     if [ "$multus_type" == "thick" ]; then
-        multus_manifest_url="https://raw.githubusercontent.com/k8snetworkplumbingwg/multus-cni/master/deployments/multus-daemonset-thick.yml"
+        multus_manifest_url="https://raw.githubusercontent.com/k8snetworkplumbingwg/multus-cni/${multus_version}/deployments/multus-daemonset-thick.yml"
         echo -e "$yellow Using thick plugin (standalone with full features)"
     else
-        multus_manifest_url="https://raw.githubusercontent.com/k8snetworkplumbingwg/multus-cni/master/deployments/multus-daemonset.yml"
+        multus_manifest_url="https://raw.githubusercontent.com/k8snetworkplumbingwg/multus-cni/${multus_version}/deployments/multus-daemonset.yml"
         echo -e "$yellow Using thin plugin (delegates to main CNI, recommended)"
     fi
     
     echo -e "$yellow Applying Multus manifest from: $multus_manifest_url"
-    (kubectl apply -f "$multus_manifest_url" || { 
+    # Released manifests still use the floating image tags "snapshot" and
+    # "snapshot-thick", so put the version in there as well
+    (set -o pipefail; curl -fsSL "$multus_manifest_url" | sed "s/multus-cni:snapshot/multus-cni:${multus_version}/" | kubectl apply -f - || { 
         echo -e "$red 🛑 Could not install Multus CNI into cluster ..."; 
         echo -e "$red Manifest URL: $multus_manifest_url";
         die 
@@ -989,7 +992,7 @@ function install_multus_cni(){
 # Gateway API installer (kubectl apply - no helm chart available)
 # Installs the standard channel CRDs from the official Kubernetes SIG release
 function install_helm_gateway_api() {
-    local GATEWAY_API_VERSION="v1.4.1"
+    local GATEWAY_API_VERSION="v1.7.1"
     
     echo -e "$yellow Installing Gateway API CRDs (Standard Channel)"
     echo -e "$yellow Version: $GATEWAY_API_VERSION"
@@ -1008,6 +1011,11 @@ function install_helm_gateway_api() {
     echo -e "$yellow    - Gateway"
     echo -e "$yellow    - HTTPRoute"
     echo -e "$yellow    - GRPCRoute"
+    echo -e "$yellow    - TLSRoute"
+    echo -e "$yellow    - TCPRoute"
+    echo -e "$yellow    - UDPRoute"
+    echo -e "$yellow    - ListenerSet"
+    echo -e "$yellow    - BackendTLSPolicy"
     echo -e "$yellow    - ReferenceGrant"
     echo -e "$yellow"
     echo -e "$yellow 📖 Next steps:"

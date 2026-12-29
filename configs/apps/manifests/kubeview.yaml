@@ -11,9 +11,14 @@ spec:
     server: https://kubernetes.default.svc
   project: default
   source:
-    path: charts/kubeview
-    repoURL: https://github.com/benc-uk/kubeview.git
-    targetRevision: HEAD
+    chart: kubeview
+    repoURL: https://benc-uk.github.io/kubeview/deploy/helm
+    targetRevision: '*'
+    helm:
+      values: |
+        # The chart defaults to LoadBalancer, which stays pending on a local cluster
+        loadBalancer:
+          enabled: false
   syncPolicy:
     automated:
       prune: true

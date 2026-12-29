@@ -16,7 +16,7 @@ talos_get_version() {
 }
 
 # Get supported Kubernetes versions for the installed talosctl version
-# Based on: https://docs.siderolabs.com/talos/v1.13/getting-started/support-matrix
+# Based on: https://docs.siderolabs.com/talos/v1.15/getting-started/support-matrix
 talos_get_supported_k8s_versions() {
     local talos_version
     talos_version=$(talos_get_version)
@@ -29,9 +29,11 @@ talos_get_supported_k8s_versions() {
     # Talos version to Kubernetes version support matrix
     # Use case statement to avoid associative array issues with version keys
     # Note: Full patch versions are required (e.g., 1.34.1 not 1.34)
-    # Based on: https://docs.siderolabs.com/talos/v1.13/getting-started/support-matrix
+    # Based on: https://docs.siderolabs.com/talos/v1.15/getting-started/support-matrix
     local k8s_versions=""
     case "$talos_version" in
+        "1.15") k8s_versions="1.38.0 1.37.4 1.36.8 1.35.12 1.34.13 1.33.13" ;;
+        "1.14") k8s_versions="1.37.4 1.36.8 1.35.12 1.34.13 1.33.13 1.32.13" ;;
         "1.13") k8s_versions="1.36.1 1.35.5 1.34.8 1.33.12 1.32.13 1.31.14" ;;
         "1.12") k8s_versions="1.35.4 1.34.1 1.33.1 1.32.3 1.31.6 1.30.10" ;;
         "1.11") k8s_versions="1.34.1 1.33.1 1.32.3 1.31.6 1.30.10 1.29.14" ;;
@@ -40,7 +42,7 @@ talos_get_supported_k8s_versions() {
         "1.8")  k8s_versions="1.31.6 1.30.10 1.29.14 1.28.15 1.27.16 1.26.15" ;;
         *)
             echo -e "${yellow}Warning: Talos version $talos_version not in support matrix, using latest known versions${clear}" >&2
-            k8s_versions="1.36.1 1.35.5 1.34.8 1.33.12 1.32.13 1.31.14"
+            k8s_versions="1.38.0 1.37.4 1.36.8 1.35.12 1.34.13 1.33.13"
             ;;
     esac
     
